@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <title>{{.Artist.Name}} - Details</title>
+</head>
+<body class="details-page">
+    <div id="header2">
+        <h1 id="title">Groupie Tracker</h1>
+        <a href="/" id="back-btn">← Back to Grid</a>
+    </div>
+
+    <div class="details-container">
+        <div class="artist-main" data-id="{{.Artist.Id}}">
+            <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" class="details-img">
+            <h1 id="nameartist">{{.Artist.Name}}</h1>
+            
+            <div class="meta-info">
+                <p><strong>Created:</strong> <span class="date-value">{{.Artist.CreationDate}}</span></p>
+                <p><strong>First Album:</strong> <span class="date-value">{{.Artist.FirstAlbum}}</span></p>
+            </div>
+
+            <div class="members-box">
+                <h3 id="mem">Members</h3>
+                <ul>
+                    {{range .Artist.Members}}
+                    <li>{{.}}</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+
+        <div class="concerts-wrapper">
+            <button id="toggle-concerts" class="magic-btn">Show Concerts</button>
+            
+            <div id="concerts-grid" class="relations-grid">
+                {{range $loc, $dates := .Relation.DatesLocations}}
+                <div class="location-card" data-location="{{$loc}}">
+                    <strong class="location-name">{{$loc}}</strong>
+                    <ul class="dates-list">
+                        {{range $dates}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+                {{else}}
+                <p style="color: white;">No concert data available.</p>
+                {{end}}
+            </div>
+
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>

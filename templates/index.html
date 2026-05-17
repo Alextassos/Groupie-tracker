@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Groupie Tracker</title>
+</head>
+<body>
+    <div id="header">
+        <h1 id="title">Groupie Tracker</h1>
+        <button id="favor">Favorites</button>
+        <button id="about">About us</button>
+        
+    </div>
+    <!-- Μετακίνησε αυτό το block στο τέλος, πριν το </script> -->
+<div id="aboutModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>About Us</h2>
+        <p>Welcome to Groupie Tracker, here you will find your favorite band!</p>
+        <p>Meet the creators!</p>
+        <div class="creators">
+            <a href="https://platform.zone01.gr/git/atassos" target="_blank">Alex Tassos</a>
+            <a href="https://platform.zone01.gr/git/kdiamantis" target="_blank">Konstantinos Diamantis</a>
+        </div>
+    </div>
+</div>
+
+
+    <div id="main-layout">
+        <div id="search">
+            <form action="/" method="GET">
+            <h3 id="title2">FILTERS:</h3>
+            <input list="suggestions" name="query"id="search2" type="text" placeholder="Search Bands...">
+<datalist id="suggestions">
+    {{range .Artists}}
+        <!-- Προτάσεις μόνο για τις μπάντες που πέρασαν το φίλτρο -->
+        <option value="{{.Name}}">Band</option>
+        
+        {{range .Members}}
+            <option value="{{.}}">Member</option>
+        {{end}}
+
+        <!-- Προτάσεις μόνο για τις τοποθεσίες αυτών των συγκεκριμένων καλλιτεχνών -->
+        {{range .AllLocs}}
+            <option value="{{.}}">Location</option>
+        {{end}}
+        
+        <option value="{{.CreationDate}}">Creation Year</option>
+    {{end}}
+</datalist>
+
+            <div class="range-group">
+                <label id="creation">CREATION YEAR: <span id="val-start">1950</span> - <span id="val-until">2024</span></label>
+                <input type="range"  name="minCreation" id="start-year" min="1950" max="2026" value="1950">
+                <input type="range"  name="maxCreation" id="until-year" min="1950" max="2026" value="2026">
+            </div>
+
+            <div class="range-group">
+                <label id="first">FIRST ALBUM: <span id="val-album-min">1950</span> - <span id="val-album-max">2024</span></label>
+                <input type="range"  name="minAlbum" id="album-min" min="1950" max="2026" value="1950">
+                <input type="range"  name="maxAlbum" id="album-max" min="1950" max="2026" value="2026">
+            </div>
+
+            <div class="filter-group">
+                <p id="number">NUMBER OF MEMBERS:</p>
+                <div id="members-checkboxes">
+                    <label><input name="members" type="checkbox" class="member-check" value="1"> 1</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="2"> 2</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="3"> 3</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="4"> 4</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="5"> 5</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="6"> 6</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="7"> 7</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="8"> 8</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="9"> 9</label>
+                    <label><input name="members" type="checkbox" class="member-check" value="10"> 10</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="location-filter">LOCATION:</label>
+                <input type="text" id="location-filter" placeholder="e.g. London">
+            </div>
+
+            <button id="apply-filters">APPLY FILTERS</button>
+            <button id="clear-filters">CLEAR ALL</button>
+        </form>
+        </div>
+
+        <div id="artist">
+            <h2 id="artist1">ARTIST GRID</h2>
+            <h3 id="info">Band info using visual data</h3>
+            <div id="results-container">
+                {{range .Artists}}
+                <a href="/artist?id={{.Id}}" class="card-link">
+                    <div class="cards" 
+                         data-id="{{.Id}}" 
+                         data-name="{{.Name}}" 
+                         data-search="{{.Name}} {{range .Members}}{{.}} {{end}} {{range .AllLocs}}{{.}} {{end}} {{.CreationDate}} {{.FirstAlbum}}">
+                        <img
+                         src="{{.Image}}" alt="{{.Name}}">
+                        <h3 class="artist-name">{{.Name}}</h3>
+                        <div class="card-info">
+                            <p><strong>Created:</strong> <span class="c-year">{{.CreationDate}}</span></p>
+                            <p><strong>First Album:</strong> <span class="a-date">{{.FirstAlbum}}</span></p>
+                            <p><strong>Members:</strong></p>
+                            <ul class="m-list">
+                                {{range .Members}}<li>{{.}}</li>{{end}}
+                            </ul>
+                        </div>
+                    </div>
+                </a>
+                {{end}}
+            </div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+@import url('https://googleapis.com');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: radial-gradient(circle at right top, #2c3e50 0%, #0a0a0a 100%);
+    min-height: 100vh;
+    display: flex;         
+    flex-direction: column; 
+    align-items: center;   
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+#header2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+#title { color: white; letter-spacing: 2px; font-size: 22px; font-weight: 600; }
+
+#back-btn {
+    text-decoration: none;
+    font-size: 18px;
+    color: #00fbff;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+#back-btn:hover { opacity: 1; text-shadow: 0 0 10px #00fbff; }
+
+/* CONTAINER */
+.details-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 1000px;
+    gap: 60px;
+    margin: 60px auto;      
+    perspective: 2000px;
+}
+
+/* ARTIST CARD (3D & FLOAT) */
+.artist-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    padding: 50px; 
+    min-width: 400px;
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(20px);          
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 30px;                   
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    transform-style: preserve-3d;
+    animation: floatingCard 4s ease-in-out infinite;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes floatingCard {
+    0%, 100% { transform: translateY(0) rotateX(0); }
+    50% { transform: translateY(-15px) rotateX(2deg); }
+}
+
+.artist-main:hover {
+    animation-play-state: paused;
+    transform: rotateX(12deg) rotateY(-8deg) scale(1.02);
+    box-shadow: -20px 20px 50px rgba(155, 38, 182, 0.3), 
+                 20px -20px 50px rgba(0, 251, 255, 0.2);
+}
+
+/* IMAGE POP-OUT */
+.details-img {
+    width: 180px;          
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+    transform: translateZ(80px);
+    transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.artist-main:hover .details-img {
+    transform: translateZ(130px) rotateZ(5deg);
+    border-color: #9b26b6;
+}
+
+#nameartist {
+    font-size: 28px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.6rem;
+    margin-bottom: 25px;
+    transform: translateZ(50px);
+    text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.meta-info {
+    transform: translateZ(30px);
+    color: #eee;
+    background: rgba(0,0,0,0.3);
+    padding: 15px 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.members-box { transform: translateZ(40px); width: 100%; }
+.members-box ul { list-style: none; margin-top: 15px; }
+.members-box li {
+    background: rgba(255,255,255,0.03);
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 12px;
+    color: #fff;
+    transition: 0.3s;
+}
+.members-box li:hover { background: rgba(155, 38, 182, 0.3); transform: translateX(10px); }
+
+/* CONCERTS WRAPPER & MAGIC BUTTON */
+.concerts-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    perspective: 2000px;
+}
+
+.magic-btn {
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7); /* Ημίλευκο για να μην χτυπάει στο μάτι */
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Πολύ λεπτό περίγραμμα */
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.magic-btn:hover {
+    color: #fff; /* Καθαρό λευκό στο hover */
+    background: rgba(255, 255, 255, 0.05); /* Ανεπαίσθητο γέμισμα */
+    border-color: #00fbff; /* Μόνο το περίγραμμα παίρνει χρώμα */
+    box-shadow: 0 0 15px rgba(0, 251, 255, 0.2); /* Μια πολύ διακριτική λάμψη */
+    transform: translateY(-2px);
+}
+
+.magic-btn:active {
+    transform: translateY(0);
+}
+
+
+
+/* THE 3D GRID EXPLOSION */
+.relations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: rotateX(50deg) translateY(150px) scale(0.7);
+    transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.relations-grid.expanded-stack {
+    opacity: 1;
+    visibility: visible;
+    transform: rotateX(0deg) translateY(0) scale(1);
+}
+
+.location-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    transform-style: preserve-3d;
+    transition: 0.5s ease;
+}
+
+.location-card:hover {
+    transform: translateZ(50px) translateY(-10px) rotateY(5deg);
+    background: rgba(0, 251, 255, 0.08);
+    border-color: #00fbff;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.location-name {
+     color:#aaa; 
+     font-size: 15px;
+     font-weight: 300;
+     letter-spacing: -1px;
+      text-transform: uppercase;
+       margin-bottom: 15px;
+        display: block;
+     }
+/* Η Λίστα με τις Ημερομηνίες */
+.dates-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0; /* Κενό από το όνομα της πόλης */
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* ΑΥΤΟ ΔΗΜΙΟΥΡΓΕΙ ΤΟ ΚΕΝΟ ΑΝΑΜΕΣΑ ΣΤΙΣ ΗΜΕΡΟΜΗΝΙΕΣ */
+}
+
+.dates-list li {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.03); /* Ελαφρύ πλαίσιο σε κάθε ημερομηνία */
+    border-radius: 4px;
+    font-family: 'Courier New', monospace; /* "Clean data" αίσθηση */
+    display: inline-block; /* Για να μην απλώνει αναγκαστικά σε όλο το πλάτος */
+    width: fit-content;
+}
+
+/* Προαιρετικό: highlight στην ημερομηνία όταν κάνεις hover στην κάρτα */
+.location-card:hover .dates-list li {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(0, 251, 255, 0.1);
+}
+
+/* --- Responsive Design for Details Page --- */
+@media (max-width: 480px) {
+    .artist-main {
+        min-width: 100%; /* Προσαρμόζεται στο πλάτος του κινητού */
+        padding: 25px;
+    }
+
+    #nameartist {
+        font-size: 20px;
+        letter-spacing: 0.3rem;
+    }
+
+    .relations-grid {
+        grid-template-columns: 1fr; /* Μία στήλη για τις τοποθεσίες στα κινητά */
+    }
+}
+/* --- Geolocalization Map Style --- */
+#map {
+    width: 100%;
+    height: 450px;
+    margin-top: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: none; /* Κρυφός στην αρχή, εμφανίζεται μαζί με το grid */
+    z-index: 1;
+}
